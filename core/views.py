@@ -74,3 +74,8 @@ def filter_task(request):
         "tasks": resultado,
         "termo": termo,
     })
+
+def view_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+
+    return render(request, "tarefas/view.html", {"task": task})
