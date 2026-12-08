@@ -11,4 +11,5 @@ urlpatterns = [
     path('delete/<int:task_id>/', views.delete_task, name='tasks-delete'),
     path('delete_all/', views.delete_all_tasks, name='tasks-delete_all'),
     path('search/', views.search_task, name='tasks-search_task'),
+    path('filter_task/', views.filter_task, name='tasks-filter_task'),
 ]

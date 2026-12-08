@@ -80,6 +80,77 @@
             color: #6b7280;
             padding: 24px;
         }
+        .baseboard {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 24px;
+        }
+        .filter-form {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            width: 100%;
+        }
+        .filter-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .filter {
+            min-width: 150px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #fff;
+            color: #1f2937;
+            font: inherit;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .filter:hover {
+            border-color: #9ca3af;
+        }
+        .filter:focus {
+            outline: none;
+            border-color: #111827;
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12);
+        }
+        .filter-button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #111827;
+            color: #fff;
+            font: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .filter-button:hover {
+            background: #374151;
+        }
+        .filter-button:active {
+            transform: translateY(1px);
+        }
+        @media (max-width: 600px) {
+            .header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .filter-form {
+                flex-wrap: wrap;
+                justify-content: stretch;
+            }
+            .filter-label {
+                width: 100%;
+            }
+            .filter,
+            .filter-button {
+                flex: 1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -96,6 +167,7 @@
                 <tr>
                     <th>Tarefa</th>
                     <th>Descrição</th>
+                    <th>Prioridade</th>
                     <th>Status</th>
                     <th>Criação</th>
                     <th>Ação</th>
@@ -107,6 +179,7 @@
                     <tr>
                         <td>{{ item.title }}</td>
                         <td>{{ item.description }}</td>
+                        <td>{{ item.priority }}</td>
                         <td><span class="status">{% if item.completed %}Concluída{% else %}Pendente{% endif %}</span></td>
                         <td>{{ item.created_at|date:"d/m/Y" }}</td>
                         <td>
@@ -141,6 +214,18 @@
                     {% endfor %}
                 {% endif %}
             </div>
+        </div>
+        <div class="baseboard">
+            <form method="get" action="{% url 'tasks:tasks-filter_task' %}" class="filter-form">
+                <label for="priority" class="filter-label">Filtrar por prioridade</label>
+                <select name="priority" id="priority" class="filter">
+                    <option value="" {% if not termo %}selected{% endif %}>Todas</option>
+                    <option value="A" {% if termo == "A" %}selected{% endif %}>Alta</option>
+                    <option value="M" {% if termo == "M" %}selected{% endif %}>Média</option>
+                    <option value="B" {% if termo == "B" %}selected{% endif %}>Baixa</option>
+                </select>
+                <button type="submit" class="filter-button">Filtrar</button>
+            </form>
         </div>
     </div>
     <script>
